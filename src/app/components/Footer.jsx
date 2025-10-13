@@ -1,12 +1,12 @@
-
+import Image from 'next/image'
+import logo from '../../assets/logo.svg'
 export const Footer = () => {
     return (
         <footer className="bg-gray-800 text-white py-10">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex flex-col md:flex-row justify-between items-center">
                     <div className="mb-6 md:mb-0">
-                        <span className="text-xl font-bold">Имя<span className="text-indigo-400">Разработчика</span></span>
-                        <p className="mt-2 text-gray-400">Фронтенд-разработчик</p>
+                        <Image src={logo} alt="Logo image" width={100} height={100} />
                     </div>
 
                     <div className="flex flex-wrap justify-center gap-4 mb-6 md:mb-0">

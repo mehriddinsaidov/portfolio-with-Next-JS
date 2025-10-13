@@ -1,8 +1,12 @@
+import Link from 'next/link'
 import React from 'react'
+import { Footer } from './components/Footer'
+import { Navbar } from './components/Navbar'
 
 const Home = () => {
   return (
     <>
+      <Navbar />
       <main>
         <section id="home" className="min-h-screen flex items-center justify-center pt-16">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -19,6 +23,7 @@ const Home = () => {
                   <span className="skill-tag px-3 py-1 rounded-full text-sm font-medium">CSS3</span>
                   <span className="skill-tag px-3 py-1 rounded-full text-sm font-medium">JavaScript</span>
                   <span className="skill-tag px-3 py-1 rounded-full text-sm font-medium">React</span>
+                  <span className="skill-tag px-3 py-1 rounded-full text-sm font-medium">Next</span>
                   <span className="skill-tag px-3 py-1 rounded-full text-sm font-medium">Tailwind CSS</span>
                 </div>
                 <div className="flex space-x-4">
@@ -149,14 +154,14 @@ const Home = () => {
                     <span className="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">Redux</span>
                     <span className="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">Tailwind CSS</span>
                   </div>
-                  <a href="#"
+                  <button
                     className="text-indigo-600 font-medium hover:text-indigo-700 transition-colors flex items-center">
                     Подробнее
                     <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7">
                       </path>
                     </svg>
-                  </a>
+                  </button>
                 </div>
               </div>
 
@@ -178,14 +183,14 @@ const Home = () => {
                     <span className="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">Chart.js</span>
                     <span className="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">SCSS</span>
                   </div>
-                  <a href="#"
+                  <button
                     className="text-indigo-600 font-medium hover:text-indigo-700 transition-colors flex items-center">
                     Подробнее
                     <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7">
                       </path>
                     </svg>
-                  </a>
+                  </button>
                 </div>
               </div>
 
@@ -208,14 +213,14 @@ const Home = () => {
                     <span className="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">JavaScript</span>
                     <span className="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">GSAP</span>
                   </div>
-                  <a href="#"
+                  <button
                     className="text-indigo-600 font-medium hover:text-indigo-700 transition-colors flex items-center">
                     Подробнее
                     <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7">
                       </path>
                     </svg>
-                  </a>
+                  </button>
                 </div>
               </div>
             </div>
@@ -362,7 +367,7 @@ const Home = () => {
           </div>
         </section>
       </main>
-
+      <Footer />
     </>
   )
 }
