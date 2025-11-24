@@ -1,5 +1,6 @@
 'use client'
 import React, { useState } from 'react'
+import { ToastContainer, toast } from 'react-toastify';
 
 const Contact = () => {
     const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -14,6 +15,16 @@ const Contact = () => {
             });
             const data = await res.json();
             setForm({ name: "", email: "", message: "" })
+            toast.success('Сообщение успешно отправлено!', {
+                position: "top-right",
+                autoClose: 5000,
+                hideProgressBar: true,
+                closeOnClick: false,
+                pauseOnHover: false,
+                draggable: true,
+                progress: undefined,
+                theme: "light",
+            });
         } catch (error) {
             console.error(error)
         }
@@ -119,6 +130,7 @@ const Contact = () => {
                             <input type="text" id="name"
                                 onChange={(e) => setForm({ ...form, "name": e.target.value })}
                                 value={form.name}
+                                required
                                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                                 placeholder="Ваше имя" />
                         </div>
@@ -128,6 +140,7 @@ const Contact = () => {
                             <input type="email" id="email"
                                 onChange={(e) => setForm({ ...form, "email": e.target.value })}
                                 value={form.email}
+                                required
                                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                                 placeholder="Ваш email" />
                         </div>
@@ -137,6 +150,7 @@ const Contact = () => {
                             <textarea id="message" rows="5"
                                 onChange={(e) => setForm({ ...form, "message": e.target.value })}
                                 value={form.message}
+                                required
                                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                                 placeholder="Ваше сообщение"></textarea>
                         </div>
@@ -146,6 +160,7 @@ const Contact = () => {
                             Отправить сообщение
                         </button>
                     </form>
+                    <ToastContainer />
                 </div>
             </div>
         </div>
