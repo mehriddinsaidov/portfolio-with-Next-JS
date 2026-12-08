@@ -9,23 +9,18 @@ module.exports = {
 
     // Барои саҳифаҳои махсус
     transform: async (config, path) => {
-        // Барои саҳифаи асосӣ
-        if (path === '/') {
+        // Саҳифаи асосӣ бо се забон: /tg, /ru, /en (бо пайвандҳои hreflang байни онҳо)
+        const langs = ['tg', 'ru', 'en']
+        if (langs.some((l) => path === `/${l}`)) {
             return {
                 loc: path,
                 changefreq: 'monthly',
                 priority: 1.0,
                 lastmod: new Date().toISOString(),
-            }
-        }
-
-        // Барои саҳифаи лоиҳаҳо
-        if (path === '/projects') {
-            return {
-                loc: path,
-                changefreq: 'monthly',
-                priority: 0.9,
-                lastmod: new Date().toISOString(),
+                alternateRefs: [
+                    ...langs.map((l) => ({ href: `${config.siteUrl}/${l}`, hreflang: l, hrefIsAbsolute: true })),
+                    { href: `${config.siteUrl}/tg`, hreflang: 'x-default', hrefIsAbsolute: true },
+                ],
             }
         }
 
@@ -39,7 +34,7 @@ module.exports = {
     },
 
     // Истисно кардани саҳифаҳое, ки набояд дар sitemap бошанд
-    exclude: ['/admin', '/private', '/api/*'],
+    exclude: ['/admin', '/private', '/api/*', '/icon.svg', '/apple-icon.png'],
 
     // Барои сайти Next.js
     robotsTxtOptions: {
@@ -49,9 +44,6 @@ module.exports = {
                 allow: '/',
                 disallow: ['/admin', '/api/'],
             },
-        ],
-        additionalSitemaps: [
-            'https://mehriddin-portfolio.vercel.app/sitemap.xml',
         ],
     },
 }

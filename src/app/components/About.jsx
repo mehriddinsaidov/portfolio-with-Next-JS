@@ -1,72 +1,65 @@
-import React from 'react'
+import SectionTitle from './SectionTitle'
+import { MapPinIcon } from './Icons'
+import { stack } from './Header'
 
-const About = () => {
+const skills = [
+    { name: 'HTML & CSS', level: 95 },
+    { name: 'JavaScript', level: 90 },
+    { name: 'React', level: 85 },
+    { name: 'UI/UX Design', level: 80 },
+]
+
+const About = ({ t, location, locationValue }) => {
     return (
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16">
-                <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Обо мне</h2>
-                <div className="w-20 h-1 bg-indigo-600 mx-auto"></div>
-            </div>
+            <SectionTitle index={1} title={t.title} />
 
-            <div className="flex flex-col md:flex-row items-center">
-                <div className="md:w-1/2 mb-10 md:mb-0">
-                    <div className="bg-indigo-100 rounded-lg p-6 md:p-10 relative">
-                        <div className="absolute -top-4 -left-4 w-8 h-8 bg-indigo-600 rounded-full"></div>
-                        <div className="absolute -bottom-4 -right-4 w-8 h-8 bg-indigo-600 rounded-full"></div>
-                        <h3 className="text-2xl font-bold text-gray-800 mb-4">Мой путь в разработке</h3>
-                        <p className="text-gray-600 mb-6">
-                            Я фронтенд-разработчик с опытом создания современных веб-приложений. Моя страсть к созданию
-                            интуитивно понятных и привлекательных пользовательских интерфейсов привела меня к изучению
-                            различных фреймворков и библиотек.
-                        </p>
-                        <p className="text-gray-600">
-                            Я постоянно совершенствую свои навыки и слежу за последними тенденциями в мире
-                            веб-разработки, чтобы создавать современные и эффективные решения.
-                        </p>
+            <div className="grid gap-6 md:grid-cols-3">
+                {/* Journey */}
+                <div data-reveal="left" className="spotlight card rounded-3xl p-8 md:p-10 md:col-span-2 overflow-hidden">
+                    <div className="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-indigo-600/20 blur-3xl" aria-hidden="true" />
+                    <h3 className="text-2xl md:text-3xl font-bold text-white mb-5">{t.journeyTitle}</h3>
+                    <p className="text-zinc-400 leading-relaxed mb-5">{t.paragraph1}</p>
+                    <p className="text-zinc-400 leading-relaxed">{t.paragraph2}</p>
+                </div>
+
+                {/* Skills */}
+                <div data-reveal="right" style={{ '--delay': '150ms' }} className="spotlight card rounded-3xl p-8 md:row-span-2">
+                    <h3 className="text-2xl font-bold text-white mb-8">{t.skillsTitle}</h3>
+                    <div className="space-y-7">
+                        {skills.map((s) => (
+                            <div key={s.name}>
+                                <div className="flex justify-between mb-2.5 text-sm">
+                                    <span className="font-medium text-zinc-200">{s.name}</span>
+                                    <span className="font-mono text-violet-300">{s.level}%</span>
+                                </div>
+                                <div className="h-2 w-full rounded-full bg-white/5 overflow-hidden">
+                                    <div className="skill-bar h-full rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 shadow-[0_0_16px_rgba(168,85,247,0.6)]"
+                                        style={{ width: `${s.level}%` }} />
+                                </div>
+                            </div>
+                        ))}
                     </div>
                 </div>
 
-                <div className="md:w-1/2 md:pl-10">
-                    <h3 className="text-2xl font-bold text-gray-800 mb-6">Мои навыки</h3>
-
-                    <div className="mb-6">
-                        <div className="flex justify-between mb-2">
-                            <span className="text-gray-700 font-medium">HTML & CSS</span>
-                            <span className="text-indigo-600 font-medium">95%</span>
-                        </div>
-                        <div className="w-full bg-gray-200 rounded-full h-2">
-                            <div className="bg-indigo-600 h-2 rounded-full w-[95%]"></div>
-                        </div>
+                {/* Location */}
+                <div data-reveal style={{ '--delay': '100ms' }} className="spotlight card rounded-3xl p-8 flex items-center gap-5">
+                    <div className="grid place-items-center h-14 w-14 shrink-0 rounded-2xl bg-gradient-to-br from-indigo-500 to-fuchsia-500 shadow-lg shadow-violet-500/30">
+                        <MapPinIcon className="w-7 h-7 text-white" />
                     </div>
-
-                    <div className="mb-6">
-                        <div className="flex justify-between mb-2">
-                            <span className="text-gray-700 font-medium">JavaScript</span>
-                            <span className="text-indigo-600 font-medium">90%</span>
-                        </div>
-                        <div className="w-full bg-gray-200 rounded-full h-2">
-                            <div className="bg-indigo-600 h-2 rounded-full w-[90%]"></div>
-                        </div>
+                    <div>
+                        <p className="text-sm text-zinc-500">{location}</p>
+                        <p className="text-lg font-semibold text-white">{locationValue}</p>
                     </div>
+                </div>
 
-                    <div className="mb-6">
-                        <div className="flex justify-between mb-2">
-                            <span className="text-gray-700 font-medium">React</span>
-                            <span className="text-indigo-600 font-medium">85%</span>
-                        </div>
-                        <div className="w-full bg-gray-200 rounded-full h-2">
-                            <div className="bg-indigo-600 h-2 rounded-full w-[85%]"></div>
-                        </div>
-                    </div>
-
-                    <div className="mb-6">
-                        <div className="flex justify-between mb-2">
-                            <span className="text-gray-700 font-medium">UI/UX Design</span>
-                            <span className="text-indigo-600 font-medium">80%</span>
-                        </div>
-                        <div className="w-full bg-gray-200 rounded-full h-2">
-                            <div className="bg-indigo-600 h-2 rounded-full w-[80%]"></div>
-                        </div>
+                {/* Stack */}
+                <div data-reveal style={{ '--delay': '200ms' }} className="spotlight card rounded-3xl p-8">
+                    <p className="text-sm text-zinc-500 mb-4">{t.stackTitle}</p>
+                    <div className="flex flex-wrap gap-2">
+                        {stack.map((s) => (
+                            <span key={s} className="rounded-lg bg-white/5 border border-white/10 px-3 py-1 text-sm text-zinc-300">{s}</span>
+                        ))}
                     </div>
                 </div>
             </div>
