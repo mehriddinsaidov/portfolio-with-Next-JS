@@ -42,7 +42,7 @@ const FeaturedProject = ({ t }) => (
 
                 <div className="flex flex-wrap gap-3">
                     <a href={featured.live} target="_blank" rel="noopener noreferrer"
-                        className="group/btn btn-primary inline-flex items-center gap-2 text-white px-6 py-3 rounded-xl font-semibold">
+                        className="group/btn btn-primary inline-flex items-center gap-2 text-snow px-6 py-3 rounded-xl font-semibold">
                         {t.play}
                         <ArrowRightIcon className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
                     </a>
@@ -56,7 +56,7 @@ const FeaturedProject = ({ t }) => (
 
             <a href={featured.live} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true"
                 className="block [perspective:1200px]">
-                <div className="rounded-2xl border border-white/10 bg-[#0d0d18] shadow-2xl shadow-black/60 overflow-hidden transition-transform duration-700 ease-out [transform:rotateY(-8deg)_rotateX(4deg)] group-hover:[transform:none]">
+                <div className="rounded-2xl border border-white/10 bg-surface shadow-2xl shadow-black/60 overflow-hidden transition-transform duration-700 ease-out [transform:rotateY(-8deg)_rotateX(4deg)] group-hover:[transform:none]">
                     <div className="flex items-center gap-1.5 px-4 py-2.5 border-b border-white/10 bg-white/5">
                         <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
                         <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />

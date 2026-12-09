@@ -6,12 +6,12 @@ const sections = ['home', 'about', 'projects', 'contact']
 
 export const Footer = ({ t, nav }) => {
     return (
-        <footer className="relative border-t border-white/10 bg-[#05050a] pt-14 pb-10 overflow-hidden">
+        <footer className="relative border-t border-white/10 bg-deep pt-14 pb-10 overflow-hidden">
             <div className="absolute left-1/2 -top-32 h-64 w-[40rem] -translate-x-1/2 rounded-full bg-violet-600/15 blur-3xl" aria-hidden="true" />
             <div className="relative container mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex flex-col md:flex-row justify-between items-center gap-8">
                     <a href="#home" aria-label="Mehriddin Saidov">
-                        <Image src={logo} alt="Mehriddin Saidov" width={90} height={90} className="opacity-90 hover:opacity-100 transition-opacity" />
+                        <Image src={logo} alt="Mehriddin Saidov" width={90} height={90} className="opacity-90 hover:opacity-100 transition-opacity light:invert" />
                     </a>
 
                     <nav className="flex flex-wrap justify-center gap-x-8 gap-y-3">

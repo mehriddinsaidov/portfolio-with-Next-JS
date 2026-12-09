@@ -15,7 +15,7 @@ const LanguageSwitcher = ({ lang, label }) => (
                 aria-label={localeNames[l]}
                 aria-current={l === lang ? "true" : undefined}
                 className={`rounded-full px-2.5 py-1 text-xs font-semibold uppercase transition-all duration-300 ${l === lang
-                    ? "bg-gradient-to-r from-indigo-500 to-fuchsia-500 text-white shadow-md shadow-violet-500/30"
+                    ? "bg-gradient-to-r from-indigo-500 to-fuchsia-500 text-snow shadow-md shadow-violet-500/30"
                     : "text-zinc-400 hover:text-white"}`}>
                 {l === "tg" ? "tj" : l}
             </Link>
@@ -23,11 +23,46 @@ const LanguageSwitcher = ({ lang, label }) => (
     </div>
 )
 
+// Light / dark switch. Both icons are rendered and CSS shows the right one,
+// so the server HTML matches whatever theme the inline script picked.
+const ThemeToggle = ({ label }) => {
+    const toggle = (e) => {
+        const root = document.documentElement
+        const next = !root.classList.contains("light")
+        const apply = () => {
+            root.classList.toggle("light", next)
+            try { localStorage.setItem("theme", next ? "light" : "dark") } catch { }
+        }
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        if (!document.startViewTransition || reduce) return apply()
+        // the new theme grows as a circle out of the button
+        const r = e.currentTarget.getBoundingClientRect()
+        root.style.setProperty("--tx", `${r.left + r.width / 2}px`)
+        root.style.setProperty("--ty", `${r.top + r.height / 2}px`)
+        document.startViewTransition(apply)
+    }
+
+    return (
+        <button type="button" onClick={toggle} aria-label={label} title={label}
+            className="grid place-items-center h-10 w-10 shrink-0 rounded-full glass text-zinc-200 hover:text-white transition-colors">
+            {/* moon in dark mode */}
+            <svg className="h-5 w-5 light:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" />
+            </svg>
+            {/* sun in light mode */}
+            <svg className="h-5 w-5 hidden light:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path strokeLinecap="round" d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+            </svg>
+        </button>
+    )
+}
+
 // Round "back to top" button, bottom-right; its ring fills as the page is scrolled.
 const RING = 2 * Math.PI * 22
 const BackToTop = ({ show, progress, label }) => (
     <a href="#home" aria-label={label} title={label} tabIndex={show ? 0 : -1}
-        className={`group fixed bottom-5 right-5 sm:bottom-8 sm:right-8 grid place-items-center h-12 w-12 sm:h-14 sm:w-14 rounded-full border border-white/10 bg-[#0d0d18]/80 backdrop-blur-xl text-zinc-200 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.7)] transition-all duration-500 ease-out hover:text-white hover:-translate-y-1 hover:shadow-[0_12px_32px_-8px_rgba(139,92,246,0.6)] ${show
+        className={`group fixed bottom-5 right-5 sm:bottom-8 sm:right-8 grid place-items-center h-12 w-12 sm:h-14 sm:w-14 rounded-full border border-white/10 bg-surface/80 backdrop-blur-xl text-zinc-200 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.7)] transition-all duration-500 ease-out hover:text-white hover:-translate-y-1 hover:shadow-[0_12px_32px_-8px_rgba(139,92,246,0.6)] ${show
             ? "opacity-100 translate-y-0 scale-100"
             : "pointer-events-none opacity-0 translate-y-4 scale-90"}`}>
         <svg className="absolute inset-0 h-full w-full -rotate-90" viewBox="0 0 48 48" aria-hidden="true">
@@ -92,12 +127,12 @@ export const Navbar =({ t, lang }) => {
         <nav className={`fixed top-0 inset-x-0 z-50 flex justify-center transition-[padding] duration-500 ease-out ${scrolled ? "px-3 pt-3 sm:pt-4" : "px-0 pt-0"}`}>
             {/* The bar: full-width and transparent at the top, a floating glass pill once the page is scrolled */}
             <div className={`relative w-full transition-all duration-500 ease-out ${scrolled
-                ? "max-w-4xl rounded-full border border-white/10 bg-[#0d0d18]/70 backdrop-blur-xl shadow-[0_8px_32px_-8px_rgba(0,0,0,0.6),0_0_0_1px_rgba(139,92,246,0.08)] pl-5 pr-2 sm:pl-6"
+                ? "max-w-4xl rounded-full border border-white/10 bg-surface/70 backdrop-blur-xl shadow-[0_8px_32px_-8px_rgba(0,0,0,0.6),0_0_0_1px_rgba(139,92,246,0.08)] pl-5 pr-2 sm:pl-6"
                 : "max-w-[80rem] rounded-none border border-transparent bg-transparent px-4 sm:px-6 lg:px-8"}`}>
                 <div className={`flex justify-between items-center gap-3 transition-all duration-500 ${scrolled ? "h-14" : "h-20"}`}>
                     <a href="#home" aria-label="Mehriddin Saidov" className="flex items-center shrink-0">
                         <Image src={logo} alt="Mehriddin Saidov" width={90} height={90} priority
-                            className={`h-auto transition-all duration-500 ${scrolled ? "w-[64px]" : "w-[90px]"}`} />
+                            className={`h-auto light:invert transition-all duration-500 ${scrolled ? "w-[64px]" : "w-[90px]"}`} />
                     </a>
 
                     <div className="hidden md:flex items-center gap-1">
@@ -109,13 +144,15 @@ export const Navbar =({ t, lang }) => {
                                 {t[s]}
                             </a>
                         ))}
-                        <div className={`transition-all duration-500 ${scrolled ? "ml-2" : "ml-4"}`}>
+                        <div className={`flex items-center gap-2 transition-all duration-500 ${scrolled ? "ml-2" : "ml-4"}`}>
                             <LanguageSwitcher lang={lang} label={t.language} />
+                            <ThemeToggle label={t.theme} />
                         </div>
                     </div>
 
-                    <div className="md:hidden flex items-center gap-2">
+                    <div className="md:hidden flex items-center gap-1.5">
                         <LanguageSwitcher lang={lang} label={t.language} />
+                        <ThemeToggle label={t.theme} />
                         <button
                             type="button"
                             onClick={() => setOpen((v) => !v)}
@@ -133,7 +170,7 @@ export const Navbar =({ t, lang }) => {
 
                 {/* Mobile menu: a floating card under the bar */}
                 <div id="mobile-menu"
-                    className={`md:hidden absolute left-0 right-0 top-full mt-2 origin-top rounded-3xl border border-white/10 bg-[#0d0d18]/90 backdrop-blur-xl shadow-2xl shadow-black/50 transition-all duration-300 ${open
+                    className={`md:hidden absolute left-0 right-0 top-full mt-2 origin-top rounded-3xl border border-white/10 bg-surface/90 backdrop-blur-xl shadow-2xl shadow-black/50 transition-all duration-300 ${open
                         ? "opacity-100 scale-100 translate-y-0"
                         : "pointer-events-none opacity-0 scale-95 -translate-y-2"} ${scrolled ? "" : "mx-4"}`}>
                     <div className="p-2 space-y-1">

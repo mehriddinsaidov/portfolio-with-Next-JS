@@ -18,7 +18,7 @@ const Contact = ({ t, lang }) => {
         closeOnClick: false,
         pauseOnHover: false,
         draggable: true,
-        theme: "dark",
+        theme: "colored",
     };
 
     const errorText = (code) => t.errors[code] || t.errors.generic;
@@ -67,7 +67,7 @@ const Contact = ({ t, lang }) => {
                             const Tag = href ? 'a' : 'div';
                             return (
                                 <Tag key={label} {...(href ? { href } : {})} className="group flex items-center gap-4">
-                                    <div className="grid place-items-center h-12 w-12 shrink-0 rounded-2xl bg-white/5 border border-white/10 text-violet-300 transition-all duration-300 group-hover:bg-gradient-to-br group-hover:from-indigo-500 group-hover:to-fuchsia-500 group-hover:text-white group-hover:border-transparent">
+                                    <div className="grid place-items-center h-12 w-12 shrink-0 rounded-2xl bg-white/5 border border-white/10 text-violet-300 transition-all duration-300 group-hover:bg-gradient-to-br group-hover:from-indigo-500 group-hover:to-fuchsia-500 group-hover:text-snow group-hover:border-transparent">
                                         <Icon className="w-5 h-5" />
                                     </div>
                                     <div className="min-w-0">
@@ -84,7 +84,7 @@ const Contact = ({ t, lang }) => {
                         <div className="flex gap-3">
                             {socials.map(({ href, label, Icon }) => (
                                 <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}
-                                    className="grid place-items-center h-12 w-12 rounded-2xl bg-white/5 border border-white/10 text-zinc-300 transition-all duration-300 hover:-translate-y-1 hover:text-white hover:bg-gradient-to-br hover:from-indigo-500 hover:to-fuchsia-500 hover:border-transparent hover:shadow-lg hover:shadow-violet-500/30">
+                                    className="grid place-items-center h-12 w-12 rounded-2xl bg-white/5 border border-white/10 text-zinc-300 transition-all duration-300 hover:-translate-y-1 hover:text-snow hover:bg-gradient-to-br hover:from-indigo-500 hover:to-fuchsia-500 hover:border-transparent hover:shadow-lg hover:shadow-violet-500/30">
                                     <Icon className="w-5 h-5" />
                                 </a>
                             ))}
@@ -126,7 +126,7 @@ const Contact = ({ t, lang }) => {
                     </div>
 
                     <button type="submit" disabled={sending}
-                        className="group btn-primary mt-8 w-full inline-flex items-center justify-center gap-2 text-white py-4 rounded-xl font-semibold disabled:opacity-60 disabled:cursor-not-allowed">
+                        className="group btn-primary mt-8 w-full inline-flex items-center justify-center gap-2 text-snow py-4 rounded-xl font-semibold disabled:opacity-60 disabled:cursor-not-allowed">
                         {sending ? (
                             <>
                                 <span className="h-4 w-4 rounded-full border-2 border-white/30 border-t-white animate-spin" aria-hidden="true" />

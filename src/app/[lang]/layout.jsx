@@ -59,6 +59,8 @@ export async function generateMetadata({ params }) {
   };
 }
 
+const THEME_SCRIPT = `(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';if(t==='light')d.classList.add('light')}catch(e){}})()`;
+
 export default async function RootLayout({ children, params }) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
@@ -91,8 +93,9 @@ export default async function RootLayout({ children, params }) {
   return (
     <html lang={lang} suppressHydrationWarning>
       <body className={montserrat.className}>
-        {/* Mark that JS is running, so scroll-reveal styles only hide content when they can also show it. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* Before first paint: mark that JS runs (scroll-reveal only hides content when it can show it again)
+            and apply the saved theme, or the system one on the first visit, so the page never flashes. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

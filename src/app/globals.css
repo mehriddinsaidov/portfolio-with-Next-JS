@@ -1,9 +1,55 @@
 @import "tailwindcss";
 
+/* `light:` variant for the few places that need it (theme toggle icons) */
+@custom-variant light (&:where(.light, .light *));
+
+/* Theme surfaces as Tailwind colours: bg-surface, bg-base, bg-deep; text-snow is always white */
+@theme {
+  --color-surface: #0d0d18;
+  --color-base: #07070d;
+  --color-deep: #05050a;
+  --color-snow: #ffffff;
+}
+
 :root {
   color-scheme: dark;
   --bg: #07070d;
+  --fg: #e4e4e7;
+  --grid-line: rgba(255, 255, 255, 0.045);
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --chip-bg: rgba(13, 13, 24, 0.45);
+  --chip-border: rgba(255, 255, 255, 0.12);
+  --aurora-opacity: 0.45;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ---------- Light theme ----------
+   The components are written for the dark theme with white/zinc utilities.
+   Light mode flips those palette variables, so every utility follows without
+   per-component changes: "white" becomes ink, the zinc greys swap ends. */
+html.light {
+  color-scheme: light;
+  --bg: #f6f5fb;
+  --fg: #27272a;
+  --grid-line: rgba(24, 24, 60, 0.06);
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(24, 24, 60, 0.1);
+  --chip-bg: rgba(255, 255, 255, 0.55);
+  --chip-border: rgba(24, 24, 60, 0.1);
+  --aurora-opacity: 0.22;
+
+  --color-surface: #ffffff;
+  --color-base: #f6f5fb;
+  --color-deep: #eeedf6;
+  --color-white: oklch(20% 0.03 285);
+  --color-black: oklch(20% 0.03 285);
+  --color-zinc-200: oklch(27.4% 0.006 286.033);
+  --color-zinc-300: oklch(37% 0.013 285.805);
+  --color-zinc-400: oklch(44.2% 0.017 285.786);
+  --color-zinc-500: oklch(52% 0.016 285.938);
+  --color-violet-300: oklch(54.1% 0.281 293.009);
+  --color-violet-400: oklch(60.6% 0.25 292.717);
 }
 
 html {
@@ -14,7 +60,7 @@ html {
 
 body {
   background: var(--bg);
-  color: #e4e4e7;
+  color: var(--fg);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -27,8 +73,8 @@ body {
 
 .bg-grid {
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 75% 60% at 50% 40%, #000 35%, transparent 100%);
 }
@@ -37,7 +83,7 @@ body {
   position: absolute;
   border-radius: 9999px;
   filter: blur(90px);
-  opacity: 0.45;
+  opacity: var(--aurora-opacity);
   pointer-events: none;
   animation: aurora 18s ease-in-out infinite alternate;
 }
@@ -73,8 +119,8 @@ body {
 }
 
 .glass {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
@@ -83,7 +129,7 @@ body {
 .card {
   border: 1px solid transparent;
   background:
-    linear-gradient(#0d0d18, #0d0d18) padding-box,
+    linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
     linear-gradient(140deg, rgba(129, 140, 248, 0.35), rgba(255, 255, 255, 0.06) 40%, rgba(236, 72, 153, 0.25)) border-box;
 }
 
@@ -261,8 +307,8 @@ body {
 
 /* Frosted tile behind each tech logo around the avatar */
 .logo-chip {
-  background: rgba(13, 13, 24, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--chip-bg);
+  border: 1px solid var(--chip-border);
   backdrop-filter: blur(14px) saturate(160%);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
   box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -275,4 +321,21 @@ body {
 
 .spin-slow {
   animation: spin 12s linear infinite;
+}
+
+/* ---------- Theme switch: circle reveal from the toggle (View Transitions API) ---------- */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: theme-reveal 0.6s var(--ease-out);
+}
+
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--tx, 50%) var(--ty, 0%)); }
+  to { clip-path: circle(150vmax at var(--tx, 50%) var(--ty, 0%)); }
 }

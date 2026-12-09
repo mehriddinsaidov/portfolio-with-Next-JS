@@ -52,7 +52,7 @@ const Header = ({ t, location }) => {
                         </div>
 
                         <div style={{ '--delay': '400ms' }} className="hero-in flex flex-wrap justify-center md:justify-start gap-4">
-                            <a href="#projects" className="group btn-primary inline-flex items-center gap-2 text-white px-7 py-3.5 rounded-xl font-semibold">
+                            <a href="#projects" className="group btn-primary inline-flex items-center gap-2 text-snow px-7 py-3.5 rounded-xl font-semibold">
                                 {t.projectsButton}
                                 <ArrowRightIcon className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                             </a>
@@ -66,7 +66,7 @@ const Header = ({ t, location }) => {
                         <div className="float relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[26rem] lg:h-[26rem]">
                             <div className="avatar-glow" aria-hidden="true" />
                             <div className="avatar-ring" aria-hidden="true" />
-                            <div className="absolute inset-0 rounded-full overflow-hidden border-[6px] border-[#07070d] bg-[#07070d]">
+                            <div className="absolute inset-0 rounded-full overflow-hidden border-[6px] border-base bg-base">
                                 <Image src={avatar} alt={t.avatarAlt} priority sizes="(min-width: 1024px) 26rem, 20rem"
                                     className="w-full h-full object-cover object-[center_20%]" />
                             </div>
