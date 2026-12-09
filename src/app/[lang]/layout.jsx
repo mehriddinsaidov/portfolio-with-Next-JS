@@ -72,7 +72,8 @@ export default async function RootLayout({ children, params }) {
       "@type": "WebSite",
       name: "Mehriddin Saidov",
       alternateName: ["Mehriddin Saidov Portfolio", "Меҳриддин Саидов", "Мехриддин Саидов"],
-      url: `${SITE_URL}/${lang}`,
+      // Google reads the site name from the home page, so point at the domain root, not /tg
+      url: `${SITE_URL}/`,
       inLanguage: lang,
     },
     {

@@ -34,7 +34,7 @@ module.exports = {
     },
 
     // Истисно кардани саҳифаҳое, ки набояд дар sitemap бошанд
-    exclude: ['/admin', '/private', '/api/*', '/icon.svg', '/apple-icon.png'],
+    exclude: ['/admin', '/private', '/api/*', '/icon.svg', '/icon1.png', '/apple-icon.png', '/favicon.ico'],
 
     // Барои сайти Next.js
     robotsTxtOptions: {
