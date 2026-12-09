@@ -235,6 +235,26 @@ body {
   filter: none;
 }
 
+/* Phones: sections stack in one column, so the desktop stagger only adds waiting.
+   Shorter, lighter motion and no blur (blur is costly to animate on mobile GPUs). */
+@media (max-width: 767px) {
+  .js [data-reveal] {
+    transform: translateY(20px);
+    filter: none;
+    transition-duration: 0.55s;
+    transition-delay: 0ms;
+  }
+  .js [data-reveal="left"],
+  .js [data-reveal="right"],
+  .js [data-reveal="scale"] { transform: translateY(20px); }
+  .js [data-reveal].is-visible { transform: none; }
+
+  .skill-bar { transition-duration: 1s; transition-delay: 0.1s; }
+
+  .hero-in,
+  .hero-in-scale { animation-duration: 0.7s; }
+}
+
 .skill-bar {
   transform-origin: left;
   transition: transform 1.6s var(--ease-out) 0.3s;

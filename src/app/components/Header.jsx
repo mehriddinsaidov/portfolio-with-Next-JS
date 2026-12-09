@@ -25,7 +25,7 @@ const Header = ({ t, location }) => {
             <div className="aurora w-[22rem] h-[22rem] bg-violet-700 -bottom-20 left-1/3 [animation-delay:-12s]" aria-hidden="true" />
 
             <div className="relative container mx-auto px-4 sm:px-6 lg:px-8 py-16">
-                <div className="flex flex-col-reverse md:flex-row items-center gap-14">
+                <div className="flex flex-col md:flex-row items-center gap-16">
                     <div className="md:w-1/2 text-center md:text-left">
                         <div className="hero-in inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 text-sm text-zinc-300 mb-7">
                             <MapPinIcon className="w-4 h-4 text-violet-400" />

@@ -19,7 +19,9 @@ export default function Effects() {
                     }
                 })
             },
-            { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+            // Fire as soon as the element's top edge is 40px inside the screen. A percentage
+            // threshold made tall cards on phones wait until a large part was already visible.
+            { threshold: 0, rootMargin: '0px 0px -40px 0px' }
         )
         document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el))
 
